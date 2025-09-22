@@ -2,8 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\Comment;
+use App\Models\Incident;
+use App\Models\IncidentSocialMediaReaction;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -24,5 +26,11 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        Incident::factory()
+            ->count(10)
+            ->has(Comment::factory()->count(5)) // 5 comments per incident
+            ->has(IncidentSocialMediaReaction::factory()->count(3)) // 3 social posts per incident
+            ->create();
     }
 }
